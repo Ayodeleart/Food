@@ -137,6 +137,10 @@ const P_CHOC=["#f0c8a0","#c98f62","#96603c"], P_PINK=["#ffa6c6","#e0709f","#b044
       P_YELLOW=["#fff0a0","#f5c93c","#c9962a"], P_PURPLE=["#d9b8ff","#a878e0","#7446b0"], P_COFFEE=["#e8d2b8","#b98a5e","#7d5535"];
 function palFor(name,i){
  const n=String(name||"").toLowerCase();
+ if(/coke|cola|pepsi|malt|fayrouz/.test(n))return ["#ff8a80","#d6262a","#8f1418"];
+ if(/fanta|orange|mirinda/.test(n))return ["#ffc27a","#f28a1c","#b85c0c"];
+ if(/sprite|7up|seven|lemon|lime/.test(n))return ["#b7f08a","#5cc23a","#2f8a22"];
+ if(/water|aqua|eva|nestle|voltic/.test(n))return ["#bfe6ff","#5eb4ee","#2c7fc0"];
  if(/choc|cocoa|oreo|cookie|brownie/.test(n))return P_CHOC;
  if(/coffee|mocha|latte|caramel|frappe/.test(n))return P_COFFEE;
  if(/straw|berry|cherry|rasp|pink/.test(n)&&!/blue/.test(n))return P_PINK;

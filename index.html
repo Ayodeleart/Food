@@ -117,7 +117,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .logo img{width:40px!important;height:43px!important;max-width:none!important;object-fit:contain}
 .logo{position:absolute;left:0;right:0;top:44px;height:44px;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:1}
 .iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#FFF3DB}
-.iconbtn.menupill{width:auto;padding:0 16px 0 10px;gap:4px;border-radius:22px;background:rgba(20,12,8,.32);font:700 15px/1 inherit;font-family:inherit;letter-spacing:.2px}
+.iconbtn.menupill{width:auto;height:44px;padding:0 18px 0 12px;gap:8px;border-radius:22px;background:#ef6b2d;color:#fff;box-shadow:0 6px 16px rgba(239,107,45,.5);font:800 16px/1 inherit;font-family:inherit;letter-spacing:.3px;animation:mpulse 2.4s ease-in-out 1.2s 3}
+.iconbtn.menupill svg{width:22px;height:22px}
+@keyframes mpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .iconbtn.back{border-radius:22px;background:rgba(20,12,8,.32)}
 .cartbtn{min-height:44px;display:flex;align-items:center;color:#FFF3DB;font-size:15px;font-weight:600;letter-spacing:1.4px}
 .cartbtn svg{margin-right:8px}
@@ -694,6 +696,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     'beef-fish-seafood': 'pages/pepper-soup.html'
   };
   ORDER.forEach(function (k) { if (CATS[k].group === 'Drinks') PAGES[k] = 'pages/bubble-tea-protein.html'; });
+  PAGES['soft-drinks-sodas'] = 'pages/smoothies-milkshakes.html';   // your own cut-out bottle pictures, background = the drink's colour (no 3D)
+  PAGES['water'] = 'pages/smoothies-milkshakes.html';
   PAGES['smoothies-milkshakes'] = 'pages/smoothies-milkshakes.html';   // drinks carousel: reads the admin Menu items, uses the shared checkout
   PAGES['yam-potato'] = 'pages/yam-potato.html';   // plates menu on red: reads the admin Menu items, uses the shared checkout
   PAGES['fresh-juices'] = 'pages/fresh-juices.html';   // juice carousel: reads the admin Menu items, uses the shared checkout

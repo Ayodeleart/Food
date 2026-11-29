@@ -359,7 +359,7 @@ label.chk.sm input{width:18px;height:18px;margin:0}
       }).catch(function () {});
     }).catch(function (e) { if (box) { box.className = 'card muted'; box.textContent = 'Could not load: ' + e.message; } });
   }
-  function isDrinkCat() { for (var i = 0; i < MENU_CATS.length; i++) if (MENU_CATS[i][0] === menuCat) return MENU_CATS[i][2] === 'Drinks'; return false; }
+  function isDrinkCat() { if (menuCat === 'soft-drinks-sodas' || menuCat === 'water') return false; for (var i = 0; i < MENU_CATS.length; i++) if (MENU_CATS[i][0] === menuCat) return MENU_CATS[i][2] === 'Drinks'; return false; }
   /* picture -> 3D model through /api/tripo; polls until Tripo is done (about a minute or two) */
   function make3d(row) {
     var id = row.getAttribute('data-id'), img = row.getAttribute('data-img'); if (!img) return toast('Add a picture first', true);

@@ -108,6 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .none[hidden]{display:none}
 /* shadow follows the product's own cut-out shape: a tight contact shadow plus a soft cast one */
 .hero .pic{filter:drop-shadow(0 6px 8px rgba(0,0,0,.30)) drop-shadow(0 22px 24px rgba(0,0,0,.30))}
+.hero .pic.flat{filter:none}
 </style></head><body>
 <div id="app">
   <button class="dx" data-dx="1">&#215;</button>
@@ -132,7 +133,24 @@ async function load(){
   D.list=rows.map((x,i)=>{const p=PAL[i%PAL.length];BG[i+1]=p[0];return{id:i+1,img:x.image_url||"",name:x.name,p:Number(x.price)||0,d:x.description||"",c:p[1],sp:p[2],ing:x.details||"",g:0,cal:0,gr:2,sold:x.available===false?"Sold out":""}})
  }catch(e){}}
 const money=n=>"\u20a6"+Math.round(n).toLocaleString("en-NG");const GR=["A+","A","B","C"];
-function pic(it,w){if(!it.img)return blank(it,w);return `<img class="pic" src="${it.img}" alt="${it.name}" draggable="false" onerror="this.outerHTML=window.__d(${it.id},${w})">`}
+/* a picture with no cut-out (opaque edges) must not get the cut-out shadow: that draws a box */
+window.__flat=function(im){
+  if(im.dataset.clean)return;
+  try{
+    const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,32,32);
+    const d=x.getImageData(0,0,32,32).data;let solid=0,haze=0,n=0;
+    for(let i=0;i<32;i++)for(const [px,py] of [[i,0],[i,31],[0,i],[31,i]]){n++;const a=d[(py*32+px)*4+3];if(a>200)solid++;else if(a>2)haze++}
+    if(solid/n>.5){im.classList.add('flat');return}
+    if(haze/n>.3){            /* faint haze left around the cut-out: wipe it so no box shows */
+      const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,800/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k);
+      const c2=document.createElement('canvas');c2.width=W;c2.height=H;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(im,0,0,W,H);
+      const id=x2.getImageData(0,0,W,H),p=id.data;
+      for(let i=3;i<p.length;i+=4){const a=p[i];p[i]=a<48?0:a<90?Math.round((a-48)*255/42*0+a):a}
+      x2.putImageData(id,0,0);im.dataset.clean=1;im.src=c2.toDataURL('image/png');
+    }
+  }catch(e){}
+};
+function pic(it,w){if(!it.img)return blank(it,w);return `<img class="pic" crossorigin="anonymous" src="${it.img}" alt="${it.name}" draggable="false" onload="window.__flat&&window.__flat(this)" onerror="this.outerHTML=window.__d(${it.id},${w})">`}
 window.__d=(id,w)=>blank(all().find(x=>x.id==id),w);
 function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 function blank(it,w=400){return `<svg viewBox="0 0 400 400" width="${w}" height="${w}"><circle cx="200" cy="200" r="170" fill="rgba(255,255,255,.16)"/><circle cx="200" cy="200" r="120" fill="rgba(0,0,0,.18)"/><text x="200" y="245" text-anchor="middle" font-size="140" font-weight="700" fill="#fff" font-family="Outfit,system-ui,sans-serif">${(it.name||"?").charAt(0).toUpperCase()}</text></svg>`}
