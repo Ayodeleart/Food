@@ -232,6 +232,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .banner .dclose{color:#FFF3DB}
 .mscroll{background:#161d1b}
 .mhead{position:relative;height:100px}
+.menubar{display:flex;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 16px 12px;margin-top:-4px}
+.menubar::-webkit-scrollbar{display:none}
+.mbt{flex:none;font-weight:800;font-size:15px;color:#fff;background:#ef6b2d;border-radius:99px;padding:9px 16px}
+.mbc{flex:none;font:600 14px/1 inherit;font-family:inherit;color:#FFF3DB;background:rgba(255,243,219,.14);border:1px solid rgba(255,243,219,.22);border-radius:99px;padding:9px 14px;white-space:nowrap;cursor:pointer}
+.mbc:active{transform:scale(.94)}
 .mhero{margin:0 16px;height:360px;border-radius:40px;background:#f6cd5c;color:#1c2a25;position:relative;overflow:hidden;text-align:center}
 .mhero small{display:block;margin-top:24px;font-size:16px;font-weight:600}
 .mhero h2{margin:6px 24px 0;font-size:60px;line-height:.9;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
@@ -632,6 +637,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     }
     return '<div class="screen" data-screen="main"><div class="scroll mscroll">' +
       '<div class="mhead"><div class="logo">' + ICON.logo + '</div>' + hdr() + '</div>' +
+      '<nav class="menubar" aria-label="Menu">' + ORDER.map(function (k) { return '<button class="mbc" data-open="' + k + '">' + esc(CATS[k].label) + '</button>'; }).join('') + '</nav>' +
       (FEATURED.live ? '<section class="mhero"><small>Today\u2019s favorite</small><h2>' + esc(FEATURED.it.n) + '</h2>' + (IMGS['static/burger'] ? '<img src="' + esc(IMGS['static/burger']) + '" alt="">' : '') +
       '<div class="mpill"><div class="info"><span>' + esc(FEATURED.it.n) + '</span><span>' + FEATURED.it.p + '</span></div><button data-add="featured" aria-label="Add to cart">+</button></div></section>' : '') +
       '<div class="mcats"><div class="dtop" id="car"><svg class="arcsvg" id="arcsvg" aria-hidden="true"></svg><div class="dtitle" id="ctitle"></div>' + ic + '</div><div class="dgrid" id="mgrid" data-c=""></div></div>' +
